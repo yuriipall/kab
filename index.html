@@ -25,7 +25,8 @@
     var id = (p.get("t") || "").replace(/[^0-9]/g, "");
     var slug = p.get("s") || "";
     var web = "https://kabanchik.ua/ua/task/" + id + (slug ? "-" + slug : "");
-    var app = "kabanchik://task/" + id;
+    var slugClean = slug.replace(/[^a-z0-9\-]/gi, "");
+    var app = "kabanchik://task/" + id + (slugClean ? "-" + slugClean : "");
     if (!id) { document.querySelector("h1").textContent = "Невірне посилання"; return; }
     document.getElementById("app").href = app;
     document.getElementById("site").href = web;
