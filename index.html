@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Відкриваю замовлення…</title>
+<style>
+  body{font-family:-apple-system,system-ui,Segoe UI,Roboto,sans-serif;background:#0f1115;color:#fff;
+       margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center}
+  h1{font-size:19px;font-weight:600;margin:0}
+  p{color:#aab;margin:0;font-size:14px}
+  a.btn{display:block;width:100%;max-width:340px;padding:16px;border-radius:14px;text-decoration:none;font-size:17px;font-weight:600}
+  .app{background:#ff6a00;color:#fff}
+  .site{background:#1c2029;color:#cdd3df}
+</style>
+</head>
+<body>
+  <h1>Відкриваю замовлення в додатку…</h1>
+  <p>Якщо додаток не відкрився сам — натисни кнопку</p>
+  <a id="app" class="btn app" href="#">📲 Відкрити в додатку «Робота Кабанчик»</a>
+  <a id="site" class="btn site" href="#">🔗 Відкрити на сайті</a>
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search);
+    var id = (p.get("t") || "").replace(/[^0-9]/g, "");
+    var slug = p.get("s") || "";
+    var web = "https://kabanchik.ua/ua/task/" + id + (slug ? "-" + slug : "");
+    var app = "kabanchik://task/" + id;
+    if (!id) { document.querySelector("h1").textContent = "Невірне посилання"; return; }
+    document.getElementById("app").href = app;
+    document.getElementById("site").href = web;
+    // спроба відкрити додаток одразу
+    setTimeout(function () { try { location.href = app; } catch (e) {} }, 60);
+  })();
+</script>
+</body>
+</html>
